@@ -1,0 +1,65 @@
+server:
+  port: 7091
+
+spring:
+  application:
+    name: seata-server
+
+logging:
+  config: classpath:logback-spring.xml
+  file:
+    path: ${user.home}/logs/seata
+  extend:
+    logstash-appender:
+      destination: 127.0.0.1:4560
+    kafka-appender:
+      bootstrap-servers: 127.0.0.1:9092
+      topic: logback_to_logstash
+
+console:
+  user:
+    username: seata
+    password: seata
+
+seata:
+  config:
+    type: nacos
+    nacos:
+      serverAddr: nacos:8848
+      group: SEATA_GROUP
+      namespace: seata
+      dataId: seataServer.properties
+      refreshEnabled: true
+
+  registry:
+    type: nacos
+    nacos:
+      application: seata-server
+      serverAddr: nacos:8848
+      namespace: seata
+      group: SEATA_GROUP
+      cluster: default
+      weight: 1
+  store:
+    mode: db  # 设置存储模式为数据库
+    db:
+      datasource: druid
+      dbType: mysql
+      driverClassName: com.mysql.cj.jdbc.Driver
+      url: jdbc:mysql://mysql:23306/seata?rewriteBatchedStatements=true&useSSL=false&serverTimezone=UTC
+      user: seata
+      password: seata
+      minConn: 5
+      maxConn: 100
+      globalTable: global_table
+      branchTable: branch_table
+      lockTable: lock_table
+      queryLimit: 100
+      maxWait: 5000
+#  server:
+#    service-port: 8091 #If not configured, the default is '${server.port} + 1000'
+  security:
+    secretKey: SeataSecretKey0c382ef121d778043159209298fd40bf3850a017
+    tokenValidityInMilliseconds: 1800000
+    ignore:
+      urls: /,/**/*.css,/**/*.js,/**/*.html,/**/*.map,/**/*.svg,/**/*.png,/**/*.ico,/console-fe/public/**,/api/v1/auth/login

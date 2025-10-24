@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mall.mapper.SpuMapper">
+    <select id="selectSubCategory" resultType="com.mall.vo.SubCategory">
+        SELECT c.id,
+               c.name,
+               c.parent_id AS parentId,
+               p.name      AS parentName
+        FROM category c
+                 LEFT JOIN category p ON c.parent_id = p.id
+        WHERE c.id = #{categoryId}
+    </select>
+
+</mapper>

@@ -1,0 +1,23 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: search
+  cloud:
+    nacos:
+      server-addr: ubuntu3:8848
+      config:
+        import-check:
+          enabled: false
+  elasticsearch:
+    uris: http://ubuntu3:9200
+    username: elastic
+    password: 123456
+    connection-timeout: 5s
+    socket-timeout: 30s
+
+logging:
+  level:
+    org.elasticsearch.client.RestClient: DEBUG
+    tracer: TRACE

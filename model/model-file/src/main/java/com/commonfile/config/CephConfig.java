@@ -1,0 +1,55 @@
+package com.commonfile.config;
+
+import org.javaswift.joss.client.factory.AccountConfig;
+import org.javaswift.joss.client.factory.AccountFactory;
+import org.javaswift.joss.client.factory.AuthenticationMethod;
+import org.javaswift.joss.model.Account;
+import org.javaswift.joss.model.Container;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class CephConfig {
+
+    @Value("${ceph.username}")
+    private String username;
+
+    @Value("${ceph.password}")
+    private String password;
+
+    @Value("${ceph.authUrl}")
+    private String authUrl;
+
+    @Value("${ceph.defaultContainerName}")
+    private String defaultContainerName;
+
+    /***
+     * Ceph的账户信息配置
+     */
+    @Bean
+    public Account account(){
+        // Ceph的账户信息配置
+        AccountConfig config = new AccountConfig();
+        config.setUsername(username);
+        config.setPassword(password);
+        config.setAuthUrl(authUrl);
+        config.setAuthenticationMethod(AuthenticationMethod.BASIC);
+        return  new AccountFactory(config).createAccount();
+    }
+
+    /***
+     * 容器对象
+     */
+    @Bean
+    public Container container(){
+        // 获取容器信息
+        Container newContainer = account().getContainer(defaultContainerName);
+        if(!newContainer.exists()) {
+            return newContainer.create();
+        }else {
+            return newContainer;
+        }
+    }
+
+}

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mall.user.mapper.UserMapper">
+
+    <select id="getUserAddress" resultType="com.mall.dto.UserAddressDto">
+        SELECT
+        a.id,
+        u.nickname,
+        u.mobile,
+        r.path,
+        a.detail,
+        a.is_default AS isDefault
+        FROM address a
+        JOIN user   u ON u.id = a.user_id
+        LEFT JOIN region r ON r.code = a.code
+        WHERE a.user_id = #{id}
+    </select>
+
+</mapper>

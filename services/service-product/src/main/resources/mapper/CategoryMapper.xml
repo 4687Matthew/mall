@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mall.mapper.CategoryMapper">
+    <!-- 1. 当前类目 + 父类目 -->
+    <select id="selectCategoryWithParent" resultType="com.mall.vo.SubCategory">
+        SELECT c.id,
+               c.name,
+               c.parent_id AS parentId,
+               p.name      AS parentName
+        FROM category c
+                 LEFT JOIN category p ON c.parent_id = p.id
+        WHERE c.id = #{id}
+    </select>
+
+    <!-- 2. 品牌列表 -->
+    <select id="selectBrandsByCategory" resultType="com.mall.entity.Brand">
+        SELECT b.id, b.name, b.logo
+        FROM brand b
+                 JOIN category_brand cb ON b.id = cb.brand_id
+        WHERE cb.category_id = #{id}
+    </select>
+
+</mapper>

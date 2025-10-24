@@ -1,0 +1,22 @@
+spring:
+  cloud:
+    sentinel:
+      filter:
+        enabled: true
+      transport:
+        dashboard: ubuntu3:8718
+        port: 8719
+      scg:
+        fallback:
+          response-status: 426
+          response-body: "{'code':'426' , 'message':'请求频繁，请稍后重试'}"
+      eager: true
+      log:
+        dir: logs/sentinel  # 日志目录
+        switch-pid: true    # 日志包含进程ID
+
+sentinel:
+  group-id: SENTINEL_GROUP
+  namespace: sentinel
+  flowDataId: ${spring.application.name}-flow-rules
+  degradeDataId: ${spring.application.name}-degrade-rules

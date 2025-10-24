@@ -1,0 +1,177 @@
+version: '3.8'
+
+services:
+  nacos:
+    image: nacos-registry.cn-hangzhou.cr.aliyuncs.com/nacos/nacos-server:v2.4.1 # 指定 2.x 版本
+    container_name: nacos
+    hostname: nacos
+    ports:
+      - "8848:8848"
+      - "9848:9848" # 新增 gRPC 端口
+      - "9849:9849" # 新增 Raft 端口
+    environment:
+      MODE: standalone
+      SPRING_DATASOURCE_PLATFORM: mysql
+      MYSQL_SERVICE_HOST: mysql
+      MYSQL_SERVICE_PORT: 23306
+      MYSQL_SERVICE_DB_NAME: nacos
+      MYSQL_SERVICE_USER: nacos
+      MYSQL_SERVICE_PASSWORD: nacos
+      MYSQL_SERVICE_DB_PARAM: "useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&useSSL=false&serverTimezone=Asia/Shanghai"
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8848/nacos" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    depends_on:
+      mysql:
+        condition: service_healthy # 依赖健康状态
+    networks:
+      - springcloud-network
+
+  sentinel:
+    build:
+      context: ./sentinel
+      dockerfile: Dockerfile
+    ports:
+      - "8718:8718"
+      - "8719:8719"
+    networks:
+      - springcloud-network
+    container_name: sentinel
+    hostname: sentinel
+    depends_on:
+      nacos:  # Sentinel可能需要访问Nacos
+        condition: service_healthy
+
+  seata:
+    build:
+      context: ./seata
+      dockerfile: Dockerfile
+    container_name: seata
+    hostname: seata
+    ports:
+      - "7091:7091"
+      - "8091:8091"
+    environment:
+      - STORE_MODE=db
+    depends_on:
+      nacos:
+        condition: service_healthy
+    networks:
+      - springcloud-network
+
+  mysql:
+    build:
+      context: ./mysql
+    container_name: mysql
+    hostname: mysql
+    ports:
+      - "23306:23306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-uroot", "-p123456"]  # 直接使用密码
+      interval: 5s
+      timeout: 10s
+      retries: 10
+    networks:
+      - springcloud-network
+    environment:
+      MYSQL_ROOT_PASSWORD: "123456"
+
+  canal:
+    build:
+      context: ./canal
+      dockerfile: Dockerfile
+    container_name: canal
+    hostname: canal
+    ports:
+      - "11111:11111"   # Canal TCP 服务端口
+      - "9100:9100"     # Canal 简易监控端口
+      - "11112:11112"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:9100/health" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - springcloud-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: redis
+    hostname: redis
+    ports:
+      - "26379:26379"
+    command: redis-server --appendonly yes --requirepass 123456 --port 26379
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD","redis-cli","-p","26379","-a","123456","ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - springcloud-network
+
+  elasticsearch:
+    build: # 使用本地 Dockerfile，一次性把 IK 装进去
+      context: ./es
+      dockerfile: Dockerfile
+    container_name: es01
+    hostname: es01
+    environment:
+      - discovery.type=single-node
+      - ELASTIC_PASSWORD=123456
+      - xpack.security.enabled=true
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    volumes:
+      - es-data:/usr/share/elasticsearch/data
+    ports:
+      - "9200:9200"
+    healthcheck:
+      test: [ "CMD-SHELL", "curl -s -u elastic:123456 http://localhost:9200" ]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - springcloud-network
+  mongo:
+    image: mongo:latest
+    container_name: mongo
+    hostname: mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: "123456"
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: [ "CMD", "mongosh", "--quiet", "-u", "root", "-p", "123456", "--eval", "db.adminCommand('ping')" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - springcloud-network
+
+
+volumes:
+  mysql-data:
+  redis-data:
+  es-data:
+  mongo-data:
+
+networks:
+  springcloud-network:
+    name: springcloud-network
+    driver: bridge

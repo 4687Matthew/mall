@@ -1,0 +1,21 @@
+server:
+  port: 9000
+spring:
+  application:
+    name: service-canal
+  cloud:
+    nacos:
+      server-addr: ubuntu3:8848
+      config:
+        import-check:
+          enabled: false
+
+canal:
+  server: ubuntu3:11111
+  destination: example
+  log-enable: true
+
+logging:
+  level:
+    top.javatool.canal.client: WARN
+

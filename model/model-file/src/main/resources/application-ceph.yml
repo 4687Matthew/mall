@@ -1,0 +1,11 @@
+ceph:
+  username: cephfs:subcephfser  #Ceph配置 主用户名：子用户名
+  password: Qq764648458 #秘钥
+  authUrl: http://ubuntu5:7480/auth/1.0 #接口访问路径
+  defaultContainerName: cephfs.cephfs.data #默认容器名字
+#图片路径
+cephurl: http://localhost:${server.port}/file/download/
+
+server:
+  tomcat:
+    max-swallow-size: -1
