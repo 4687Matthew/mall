@@ -1,0 +1,25 @@
+spring:
+  cloud:
+    nacos:
+      server-addr: ubuntu3:8848
+      config:
+        import-check:
+          enabled: false
+  config:
+    import:
+      - nacos:seata-server.yaml?group=DEFAULT_GROUP
+      - nacos:mybatisplus.yaml?group=DEFAULT_GROUP
+      - nacos:redis.yaml?group=DEFAULT_GROUP
+      - nacos:satoken.yaml?group=DEFAULT_GROUP
+      - nacos:rockermq.yaml?group=MQ_GROUP
+      - nacos:common.yaml?group=DEFAULT_GROUP
+
+rocketmq:
+  producer:
+    group: pay-group
+
+alipay:
+  appId: 9021000157642104
+  privateKey: MIIEvwIBADANBgkqhkiG9w0BAQEFAASCBKkwggSlAgEAAoIBAQCsejXT8W6VHvfWJI9/pYTJRpB9q+AeLdTgwx0dLI7dCeae5iq/z6btMW1RqrEi+jF/Nsg0DVenDYzgCKTfhF//2/PR28VfoeJGTKJZWugxCxMtVlJJ+AAh/+8d1hot66Z5czLPULrk9IdhgLa9NX6CuNdQX8STTQZ3jsXawslCfc3P8DJRSnV1dnuCzrfrr27ZUI9cJ6K2K6TipcvmHed4grhjUL/6v/IyypYCCIlRK7yH9Qtcm7duE89qIA4j65pBcASjJHsFl+zhMp5ishl0d2JyOOQ2x6dwR52peq0PCULsqg5AhWL6qfAXuuSSIKGDYVsPr7HsUkYwCxH++ah5AgMBAAECggEAOsBWXZ+7/2fRHEzP5LdJCBbVWTmW2jDadsV/wVRQRdL9j9rvbO8a+WkAx/TQ6g03lxHeGH0DApCHEDlhkBHTcaBG6ZFnJjBKl4+7LZzdwvb2zVa+KRwlT2+S0CMCP+ophu1KvXvObfcttnTVypXSRk0YavR0TYjLTyZ/FwmK7O7GG7qMpNhKqdloLktqQFzwRkmiTYWZx3f0REj0tRSjpfL1mN0ii1J3U2U6CtmIcqdLJDkICdzCqYhqWFtdlNT8hRNuUKH5PYaLY73diJiRvreA6Na8STuC6bR1GCyB7nCWAv0hO6rPUjRQDDla6u1ekYSq43I+V4/divE4dkf0UQKBgQDgNqnLY/CmQZb0uvsUObXCVS0j5PJSdlxx8yGrg+2qM6E8yrcppgf3Rhml58p29uEOL7nHNMFZ3cg/dmEyWHsBRwB7IcwcR59CxnvuYf3Yn6Z/KMH88ZA8BE5ygYxj5wzMnGX2IV5glVFrm7JTkozGUM2+TqHf0949mS199AssGwKBgQDE7eW/97TppSAKzDBh1ByelKEwNh61JptedqKG4SQTUHS6/Yc+/UduT9sHrcPWH5TJRp2P/cf3M5pGx9/RGs+rn6jhqp/zmH+C83r/AiXYn4A0+jSQBrK3Xk+xaPS6skFOx07qv0ikw4VaO266geQFCy7gmCvA0+X2NYsz57Le+wKBgQCAfTL+2M4PKOVOaFz8sTnFHTTaLhjkQuolbxSritZHRIExKmae2oQUI7sNBXFUjZRZoeYQD96CFoPsQnXe+S+8gqj2515mEnFlPgPFj6h+XLd4ha3tu61Rh5JBMpZ2pfECzNntnB/Or6NSTI58MC62c5YEamF/uJXSrRaR6KoCYwKBgQCJTc2IwS70UNs8bA23x+qEbuDL+pACgf6GKHU9UbCTft9EmQw5UOMC+M6gVflbS/2zMHcfNDS+GM6SVz2oT+dHpDRd01dewo71QMobDuZQWTVMur73RJRK4YjzC1jG6w453SEa72+44VITDakwhOv00E1I7xBii9ukhMSf1gaTDQKBgQCzo9WtVEEZcr58enC/NytOQup+a4tK9ksoRYNmIuxEEwYhCZNDYhCbA5kTNvvnBjIBoAl0lruFQpiP0d5vH+OuzYRHjj9ImaCWzgbvywNMO2VsiuZElhmpZ6/CrF3BIl7qcXUjN8fd10pKMmn9RuwgywCgHbdgVJJCwlaUwoCT5w==
+  alipayPublicKey: MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApaWtOYq5azfFub59rY98wdYQBg4XdbI5MTM3Umctck6cloCpW2ECVkPsLCPuLfpdv/j1g88OYenYQT10E2Jl8oKFCMa5PLDYBREwUE+iexKV5C1EDIMGX6dkWz5qVqlvHtyvjF+Xl5xAClRGoKkc4SLVwBNXldlwrmr+lyPzG4RUTHQY+jAuWiucpTNy9DQ6NpMrIAFuMheDfo2sGfXcNiuatT1BRrXpPH3/hCI/jnUrUPxIGl7VnOqaq0QymiDbHzGDqZQXbWhVEQJDx4A0nKvKEKLp59J6WF0Ru1BpV84w5mnAOdv6xzrDATQoUT0Gmwz4SX+75OL/CZRo3wfjwQIDAQAB
+  notifyUrl:  https://unpercussive-acotyledonous-lillian.ngrok-free.dev/api/pay/notify

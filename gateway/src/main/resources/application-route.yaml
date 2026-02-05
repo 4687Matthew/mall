@@ -1,0 +1,95 @@
+spring:
+  cloud:
+    gateway:
+      #跨域
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowed-origin-patterns: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+            allowCredentials: true
+            maxAge: 3600
+      discovery:
+        locator:
+          enabled: true
+      routes:
+        - id: bing-route
+          uri: https://cn.bing.com
+          predicates:
+            - name: Path
+              args:
+                pattern: /search
+            - name: Query
+              args:
+                param: q
+            # 自定义断言
+            - name: Vip
+              args:
+                param: user
+                value: vip
+
+        - id: service-user
+          uri: lb://service-user
+          predicates:
+            - Path=/api/user/**
+          filters:
+            - StripPrefix=2
+
+        - id: service-druid
+          uri: lb://service-druid
+          predicates:
+            - Path=/api/druid/**
+          filters:
+            - StripPrefix=2
+
+        - id: service-seckill
+          uri: lb://service-seckill
+          predicates:
+            - Path=/api/seckill/**
+          filters:
+            - StripPrefix=2
+
+        - id: service-order
+          uri: lb://service-order
+          predicates:
+            - Path=/api/order/**
+          filters:
+            - StripPrefix=2
+
+        - id: service-pay
+          uri: lb://service-pay
+          predicates:
+            - Path=/api/pay/**
+          filters:
+            - StripPrefix=1
+
+
+        - id: service-search
+          uri: lb://service-search
+          predicates:
+            -  Path=/api/search/**
+          filters:
+            - StripPrefix=1
+
+        - id: service-cart
+          uri: lb://service-cart
+          predicates:
+            - Path=/api/cart/**
+          filters:
+            - StripPrefix=1
+
+        - id: service-product
+          uri: lb://service-product
+          predicates:
+            - Path=/api/product/**
+          filters:
+            - StripPrefix=2
+
+        - id: block-static
+          uri: no://op  # 无效URI
+          predicates:
+            - Path=/**
+          filters:
+            - SetStatus=404  # 直接返回404
+

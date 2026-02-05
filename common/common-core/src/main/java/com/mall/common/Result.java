@@ -9,6 +9,7 @@ import java.io.Serializable;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+//@JsonTypeInfo(use = JsonTypeInfo.Id.CLASS, include = JsonTypeInfo.As.PROPERTY, property = "@class")
 public class Result<T> implements Serializable {
     private int code;
     private String message;
@@ -32,20 +33,12 @@ public class Result<T> implements Serializable {
         return new Result<>(ResultCode.SUCCESS, "success", result);
     }
 
-    public static <T> Result<T> success(String message) {
-        return new Result<>(ResultCode.SUCCESS, message);
-    }
-
     public static <T> Result<T> success(String message, T result) {
         return new Result<>(ResultCode.SUCCESS, message, result);
     }
 
     public static <T> Result<T> error() {
         return new Result<>(ResultCode.ERROR, "error");
-    }
-
-    public static <T> Result<T> error(String message) {
-        return new Result<>(ResultCode.ERROR, message);
     }
 
     public static <T> Result<T> error(int code, String message) {
@@ -55,4 +48,5 @@ public class Result<T> implements Serializable {
     public static <T> Result<T> error(int code, String message,T result) {
         return new Result<>(code, message, result);
     }
+
 }

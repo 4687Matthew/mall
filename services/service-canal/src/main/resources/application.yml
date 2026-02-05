@@ -9,6 +9,9 @@ spring:
       config:
         import-check:
           enabled: false
+  config:
+    import:
+      - nacos:mybatisplus.yaml?group=DEFAULT_GROUP
 
 canal:
   server: ubuntu3:11111

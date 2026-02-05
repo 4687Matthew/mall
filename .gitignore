@@ -31,3 +31,11 @@ build/
 
 ### VS Code ###
 .vscode/
+/services/seata-account/
+/services/seata-business/
+/services/seata-order/
+/services/seata-storage/
+/services/service-test/
+/services/serviceTest-order/
+/logs/
+/gateway/logs/

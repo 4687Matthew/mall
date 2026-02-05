@@ -6,12 +6,9 @@ import com.baomidou.mybatisplus.annotation.TableName;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
-import lombok.Getter;
-import lombok.Setter;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
-import java.util.Date;
 
 /**
  * 广告项表实体
@@ -19,8 +16,6 @@ import java.util.Date;
  * @author amd
  * @since 2025-09-20
  */
-@Getter
-@Setter
 @Data
 @EqualsAndHashCode(callSuper = false)
 @TableName("ad_item")
@@ -48,10 +43,10 @@ public class AdItem implements Serializable {
         private Integer sort;
         /** 广告开始时间 */
         @Schema(description = "广告开始时间")
-        private Date startTime;
+        private LocalDateTime startTime;
         /** 广告结束时间 */
         @Schema(description = "广告结束时间")
-        private Date endTime;
+        private LocalDateTime endTime;
         /** 是否上线：1-是，0-否 */
         @Schema(description = "是否上线：1-是，0-否")
         private Boolean online;

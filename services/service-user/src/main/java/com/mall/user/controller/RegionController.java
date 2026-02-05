@@ -2,12 +2,12 @@ package com.mall.user.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import com.github.xiaoymin.knife4j.core.util.StrUtil;
 import com.mall.common.PageParams;
 import com.mall.common.Result;
 import com.mall.common.ResultCode;
 import com.mall.user.entity.Region;
-import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import com.mall.user.service.IRegionService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;

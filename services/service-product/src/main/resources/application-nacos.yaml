@@ -1,0 +1,30 @@
+spring:
+  cloud:
+    nacos:
+      server-addr: ubuntu3:8848
+      config:
+        import-check:
+          enabled: false
+  config:
+    import:
+      - nacos:seata-server.yaml?group=DEFAULT_GROUP
+      - nacos:mybatisplus.yaml?group=DEFAULT_GROUP
+      - nacos:redis.yaml?group=DEFAULT_GROUP
+      - nacos:satoken.yaml?group=DEFAULT_GROUP
+      - nacos:common.yaml?group=DEFAULT_GROUP
+
+  thymeleaf:
+    cache: false
+    suffix: .html
+    encoding: utf-8
+    prefix: classpath:/templates/
+
+file:
+  upload:
+    path: /var/www/detail/
+
+logging:
+  level:
+    com.mall.product.feign.SearchFeignClient: DEBUG
+    org.springframework.cloud.openfeign: DEBUG
+    feign: DEBUG

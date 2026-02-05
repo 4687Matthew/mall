@@ -1,19 +1,18 @@
 package com.mall.api.search.vo;
 
 import com.mall.api.common.vo.SalePropertyVo;
-import com.mall.api.search.model.SkuEs;
 import lombok.Data;
 
 import java.util.List;
 
 @Data
-public class ShopSearchVo {
+public class ShopSearchVo<T> {
 
     /** 总条数（用于分页） */
     private Long total;
 
     /** 当前页 SKU 列表 */
-    private List<SkuEs> data;
+    private List<T> data;
 
     /** 左侧分类筛选项 (key = categoryId) */
     private List<String> categoryList;

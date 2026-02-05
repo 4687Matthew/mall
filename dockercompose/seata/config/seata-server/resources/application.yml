@@ -40,6 +40,7 @@ seata:
       group: SEATA_GROUP
       cluster: default
       weight: 1
+      ephemeral: true
   store:
     mode: db  # 设置存储模式为数据库
     db:

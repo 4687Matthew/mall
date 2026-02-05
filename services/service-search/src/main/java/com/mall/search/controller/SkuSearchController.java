@@ -3,11 +3,11 @@ package com.mall.search.controller;
 
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollUtil;
-import com.mall.common.Result;
-import com.mall.search.dto.SkuSearchDTO;
 import com.mall.api.search.model.SkuEs;
-import com.mall.search.sevice.SkuSearchService;
 import com.mall.api.search.vo.ShopSearchVo;
+import com.mall.common.Result;
+import com.mall.search.dto.SearchDTO;
+import com.mall.search.sevice.SkuSearchService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
@@ -26,7 +26,7 @@ public class SkuSearchController {
 
     @PostMapping
     @Operation(summary = "条件查询 SKU")
-    public Result<ShopSearchVo> search(@Valid @RequestBody SkuSearchDTO dto) {
+    public Result<ShopSearchVo<SkuEs>> search(@Valid @RequestBody SearchDTO dto) {
         // 1. 把 DTO 转成跟原来一模一样的 Map
         Map<String, Object> searchMap = BeanUtil.beanToMap(dto, false, true);
         // 2. 把 attrs 平铺成 attr_* 形式

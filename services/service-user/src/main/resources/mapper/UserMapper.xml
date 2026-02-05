@@ -2,18 +2,20 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.mall.user.mapper.UserMapper">
 
-    <select id="getUserAddress" resultType="com.mall.dto.UserAddressDto">
+    <select id="getUserAddress" resultType="com.mall.api.user.dto.UserAddressDto">
         SELECT
-        a.id,
-        u.nickname,
-        u.mobile,
-        r.path,
-        a.detail,
-        a.is_default AS isDefault
+            a.id,
+            a.code,
+            a.nickname,
+            a.mobile,
+            COALESCE(r.path, '') as path,
+            a.detail,
+            a.is_default AS isDefault,
+            a.address_tags
         FROM address a
-        JOIN user   u ON u.id = a.user_id
-        LEFT JOIN region r ON r.code = a.code
-        WHERE a.user_id = #{id}
+                 LEFT JOIN region r ON r.code = a.code
+        WHERE a.user_id = #{loginId}
+        ORDER BY a.is_default DESC, a.created_at DESC
     </select>
 
 </mapper>

@@ -13,10 +13,10 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.TypeReference;
 import com.mall.api.common.vo.PropertyItemVo;
 import com.mall.api.common.vo.SalePropertyVo;
-import com.mall.search.mapper.SkuSearchMapper;
 import com.mall.api.search.model.SkuEs;
-import com.mall.search.sevice.SkuSearchService;
 import com.mall.api.search.vo.ShopSearchVo;
+import com.mall.search.mapper.SkuSearchMapper;
+import com.mall.search.sevice.SkuSearchService;
 import jakarta.annotation.Resource;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
@@ -70,7 +70,7 @@ public class SkuSearchServiceImpl implements SkuSearchService {
      * ③ 把列表和聚合结果一起返回给前端
      */
     @Override
-    public ShopSearchVo search(Map<String, Object> searchMap) {
+    public ShopSearchVo<SkuEs> search(Map<String, Object> searchMap) {
         // 1. 拼装查询条件
         NativeQuery query = queryBuilder(searchMap).build();
 
@@ -78,7 +78,7 @@ public class SkuSearchServiceImpl implements SkuSearchService {
         SearchHits<SkuEs> hits = operations.search(query, SkuEs.class);
 
         // 3. 构造返回对象
-        ShopSearchVo result = new ShopSearchVo();
+        ShopSearchVo<SkuEs> result = new ShopSearchVo<>();
         result.setTotal(hits.getTotalHits());
 
         /* 3.1 商品列表 + 高亮 */
@@ -291,8 +291,7 @@ public class SkuSearchServiceImpl implements SkuSearchService {
      * 把 data 列表里每条 SKU 的 skuAttribute 字符串汇总为
      * saleProperties 结构（id 随机，name 即属性名，properties 即值列表）
      */
-    private void attrParse(ShopSearchVo result) {
-        @SuppressWarnings("unchecked")
+    private void attrParse(ShopSearchVo<SkuEs> result) {
         List<SkuEs> data = result.getData();
         if (data == null || data.isEmpty()) return;
 

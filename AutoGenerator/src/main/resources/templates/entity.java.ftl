@@ -18,8 +18,6 @@ import java.time.LocalDateTime;
 * @author ${author}
 * @since ${date}
 */
-@Getter
-@Setter
 @Data
 @EqualsAndHashCode(callSuper = false)
 @TableName("${table.name}")
@@ -28,14 +26,14 @@ public class ${entity} implements Serializable {
 
 <#list table.fields as field>
     <#if field.keyFlag>
-        /** ${field.comment!} */
+
         @TableId(type = IdType.ASSIGN_ID)
         @Schema(title = "${field.comment!}")
         private ${field.propertyType} ${field.propertyName};
     <#else>
         <#if field.comment?? && field.comment?has_content>
-            /** ${field.comment} */
-            @Schema(description = "${field.comment}")
+
+        @Schema(description = "${field.comment}")
         </#if>
         private ${field.propertyType} ${field.propertyName};
     </#if>
@@ -44,4 +42,5 @@ public class ${entity} implements Serializable {
 /* ---------------- 非数据库字段 ---------------- */
 
 // 如需扩展，可在此处手动添加 @TableField(exist = false)
+
 }

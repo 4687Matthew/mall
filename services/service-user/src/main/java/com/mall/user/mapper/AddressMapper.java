@@ -2,6 +2,7 @@ package com.mall.user.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.mall.user.entity.Address;
+import org.apache.ibatis.annotations.Mapper;
 
 /**
  * <p>
@@ -11,6 +12,7 @@ import com.mall.user.entity.Address;
  * @author amd
  * @since 2025-10-20
  */
+@Mapper
 public interface AddressMapper extends BaseMapper<Address> {
 
 }

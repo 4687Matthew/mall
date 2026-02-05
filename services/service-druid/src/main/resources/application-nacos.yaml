@@ -1,0 +1,24 @@
+spring:
+  cloud:
+    nacos:
+      server-addr: ubuntu3:8848
+      config:
+        import-check:
+          enabled: false
+  config:
+    import:
+      - nacos:redis.yaml?group=DEFAULT_GROUP
+      - nacos:satoken.yaml?group=DEFAULT_GROUP
+      - nacos:common.yaml?group=DEFAULT_GROUP
+
+  datasource:
+    driver-class-name: org.apache.calcite.avatica.remote.Driver
+    url: jdbc:avatica:remote:url=http://ubuntu3:8082/druid/v2/sql/avatica/
+    type: com.alibaba.druid.pool.DruidDataSource
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: com.mall.*.model
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl

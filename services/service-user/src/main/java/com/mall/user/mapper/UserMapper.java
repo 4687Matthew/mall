@@ -1,8 +1,9 @@
 package com.mall.user.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import com.mall.dto.UserAddressDto;
+import com.mall.api.user.dto.UserAddressDto;
 import com.mall.user.entity.User;
+import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
@@ -15,7 +16,8 @@ import java.util.List;
  * @author amd
  * @since 2025-10-20
  */
+@Mapper
 public interface UserMapper extends BaseMapper<User> {
 
-    List<UserAddressDto> getUserAddress(@Param("id") String id);
+    List<UserAddressDto> getUserAddress(@Param("loginId") String loginId);
 }

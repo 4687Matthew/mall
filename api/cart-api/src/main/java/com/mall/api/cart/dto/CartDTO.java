@@ -4,6 +4,7 @@ import com.mall.api.cart.model.Sku;
 import com.mall.api.common.vo.SalePropertyVo;
 import lombok.Data;
 import org.springframework.data.annotation.Id;
+
 import java.util.List;
 
 @Data
@@ -18,6 +19,7 @@ public class CartDTO {
     private Integer count;
     private Boolean isEffective;
     private Boolean selected;
+    private Boolean isSeckill;
 
     /** 当前页 SKU 列表 */
     private List<Sku> data;

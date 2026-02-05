@@ -1,9 +1,20 @@
 spring:
   application:
-    name: user
+    name: service-user
   cloud:
     nacos:
       server-addr: ubuntu3:8848
       config:
         import-check:
           enabled: false
+  config:
+    import:
+      - nacos:seata-server.yaml?group=DEFAULT_GROUP
+      - nacos:mybatisplus.yaml?group=DEFAULT_GROUP
+      - nacos:redis.yaml?group=DEFAULT_GROUP
+      - nacos:satoken.yaml?group=DEFAULT_GROUP
+      - nacos:common.yaml?group=DEFAULT_GROUP
+
+logging:
+  level:
+    com.alibaba.nacos.client.config: debug

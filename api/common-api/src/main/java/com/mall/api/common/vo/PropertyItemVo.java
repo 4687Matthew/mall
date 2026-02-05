@@ -11,4 +11,6 @@ public class PropertyItemVo {
     private String id;
     /** 选项名称（如：T350*450*235mm37L两只装、白色） */
     private String name;
+    /** 图片 */
+    private String picture;
 }

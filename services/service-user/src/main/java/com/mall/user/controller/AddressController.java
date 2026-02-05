@@ -1,19 +1,25 @@
 package com.mall.user.controller;
 
+import cn.dev33.satoken.stp.StpUtil;
+import cn.hutool.core.collection.CollUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import com.mall.common.PageParams;
 import com.mall.common.Result;
 import com.mall.common.ResultCode;
+import com.mall.exception.BizException;
 import com.mall.user.entity.Address;
-import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import com.mall.user.service.IAddressService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.enums.ParameterIn;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 /**
 * 收货地址表
@@ -69,11 +75,13 @@ public class AddressController {
     @Operation(summary = "新增数据")
     @ApiOperationSupport(order = 3)
     public Result<Boolean> insert(@RequestBody Address address) {
+        String userId = StpUtil.getLoginId().toString();
+        address.setUserId(userId);
         if(addressService.save(address)) {
             return Result.success(true);
         }
-            return Result.error(ResultCode.ERROR, "新增失败", false);
-        }
+        return Result.error(ResultCode.ERROR, "新增失败", false);
+    }
 
     /**
     * 更新数据
@@ -81,7 +89,7 @@ public class AddressController {
     * @param address 实例对象
     * @return 操作结果
     */
-    @PostMapping("update")
+    @PutMapping("update")
     @Operation(summary = "更新数据")
     @ApiOperationSupport(order = 4)
     public Result<Boolean> update(@RequestBody Address address) {
@@ -92,8 +100,23 @@ public class AddressController {
         if(addressService.updateById(address)) {
             return Result.success(true);
         }
-            return Result.error(ResultCode.ERROR, "更新失败", false);
+        return Result.error(ResultCode.ERROR, "更新失败", false);
+    }
+
+    @PutMapping("batchUpdate")
+    @Transactional(rollbackFor = Exception.class)
+    public Result<Boolean> batchUpdate(@RequestBody List<Address> list) {
+        if (CollUtil.isEmpty(list)) {
+            return Result.error(ResultCode.INVALID_REQUEST, "列表不能为空", false);
         }
+        for (Address address : list) {
+            if (address.getId() == null) {
+                throw new BizException("ID不能为空");
+            }
+            addressService.updateById(address);
+        }
+        return Result.success(true);
+    }
 
     /**
     * 通过主键删除数据

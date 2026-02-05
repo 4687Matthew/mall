@@ -19,6 +19,10 @@
         <module>common-core</module>
         <module>common-mybatisplus</module>
         <module>common-redis</module>
+        <module>common-seata</module>
+        <module>common-rocketmq</module>
+        <module>common-pay</module>
+        <module>common-satoken</module>
     </modules>
 
     <dependencyManagement>

@@ -1,7 +1,7 @@
 package com.mall.user.service;
 
-import com.mall.user.entity.Region;
 import com.baomidou.mybatisplus.extension.service.IService;
+import com.mall.user.entity.Region;
 
 /**
  * <p>

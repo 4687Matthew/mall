@@ -18,7 +18,7 @@ import java.util.Properties;
 @Component
 public class SentinelConfig  implements CommandLineRunner {
 
-    @Value("${spring.cloud.nacos.discovery.server-addr}")
+    @Value("${spring.cloud.nacos.server-addr}")
     private String nacosAddress;
 
     @Value("${sentinel.flowDataId}")

@@ -6,11 +6,9 @@ import com.baomidou.mybatisplus.annotation.TableName;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
-import lombok.Getter;
-import lombok.Setter;
 
 import java.io.Serializable;
-import java.util.Date;
+import java.time.LocalDateTime;
 
 /**
 * SPU表（标准产品单位）实体
@@ -18,8 +16,6 @@ import java.util.Date;
 * @author amd
 * @since 2025-10-12
 */
-@Getter
-@Setter
 @Data
 @EqualsAndHashCode(callSuper = false)
 @TableName("spu")
@@ -56,10 +52,10 @@ public class Spu implements Serializable {
         private String afterService;
         /** 创建时间 */
         @Schema(description = "创建时间")
-        private Date createdAt;
+        private LocalDateTime createdAt;
         /** 更新时间 */
         @Schema(description = "更新时间")
-        private Date updatedAt;
+        private LocalDateTime updatedAt;
 
 /* ---------------- 非数据库字段 ---------------- */
 

@@ -1,7 +1,9 @@
 package com.mall.order.service;
 
-import com.mall.order.entity.OrderItem;
 import com.baomidou.mybatisplus.extension.service.IService;
+import com.mall.order.entity.OrderItem;
+
+import java.util.List;
 
 /**
  * <p>
@@ -13,4 +15,5 @@ import com.baomidou.mybatisplus.extension.service.IService;
  */
 public interface IOrderItemService extends IService<OrderItem> {
 
+    List<String> getSkuIdByOrderId(String orderId);
 }

@@ -7,12 +7,10 @@ import com.baomidou.mybatisplus.annotation.TableName;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
-import lombok.Getter;
-import lombok.Setter;
 
 import java.io.Serializable;
+import java.time.LocalDateTime;
 import java.util.Collections;
-import java.util.Date;
 import java.util.List;
 
 /**
@@ -21,8 +19,6 @@ import java.util.List;
  * @author amd
  * @since 2025-09-19
  */
-@Getter
-@Setter
 @Data
 @EqualsAndHashCode(callSuper = false)
 @TableName("sku")
@@ -62,10 +58,12 @@ public class Sku implements Serializable {
         private Integer status;
         /** 创建时间 */
         @Schema(description = "创建时间")
-        private Date createdAt;
+        private LocalDateTime createdAt;
         /** 更新时间 */
         @Schema(description = "更新时间")
-        private Date updatedAt;
+        private LocalDateTime updatedAt;
+        @Schema(description = "乐观锁")
+        private Integer version;
 
         /* ---------------- 非数据库字段 ---------------- */
         public List<String> getImageList() {

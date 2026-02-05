@@ -1,7 +1,17 @@
 package com.mall.order.service;
 
-import com.mall.order.entity.OrderHeader;
 import com.baomidou.mybatisplus.extension.service.IService;
+import com.mall.api.common.interfaces.Priceable;
+import com.mall.api.order.entity.OrderHeader;
+import com.mall.api.order.entity.enums.OrderStatus;
+import com.mall.order.dto.submitOrderDto;
+import com.mall.order.entity.OrderAddress;
+import com.mall.order.entity.OrderItem;
+import com.mall.order.vo.OrderResult;
+import com.mall.order.vo.OrderSummary;
+
+import java.util.List;
+import java.util.Map;
 
 /**
  * <p>
@@ -13,4 +23,17 @@ import com.baomidou.mybatisplus.extension.service.IService;
  */
 public interface IOrderHeaderService extends IService<OrderHeader> {
 
+    OrderResult creatOrder();
+
+    OrderSummary buildOrderSummary(List<? extends Priceable> skus);
+
+    String submitOrder(submitOrderDto params);
+
+    void updateStatusById(String orderId, OrderStatus orderStatus);
+
+    Map<String, List<OrderItem>> getItemMapByOrderIds(List<String> orderIds);
+
+    OrderAddress getOrderAddress(String id);
+
+    void updateRefundStatus(OrderHeader orderHeader);
 }

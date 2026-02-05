@@ -3,11 +3,7 @@ package com.mall.common;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
-import lombok.Getter;
-import lombok.Setter;
 
-@Getter
-@Setter
 @Data
 @Schema(description = "分页参数")
 public class PageParams<T> {

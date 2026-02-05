@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mall.seckill.mapper.SeckillItemMapper">
+    <select id="toSeckillGoodList" resultType="com.mall.api.search.model.SeckillGood">
+        SELECT
+            CAST(i.id AS CHAR)           AS id,
+            CAST(i.spu_id AS CHAR)       AS spuId,
+            CAST(i.activity_id AS CHAR)  AS activityId,
+            CAST(i.kill_price AS CHAR)   AS price,
+            CAST(s.attribute AS CHAR)    AS skuAttribute,
+            CAST(s.price AS CHAR)        AS oldPrice,
+            i.stock_count                AS num,
+            IFNULL(i.sale_num, 0)        AS saleNum,
+            IF((i.stock_count + IFNULL(i.sale_num, 0)) = 0,
+               0,
+               ROUND(IFNULL(i.sale_num, 0) * 100 / (i.stock_count + IFNULL(i.sale_num, 0)))) AS percent,
+            s.title                      AS name,
+            IFNULL(JSON_UNQUOTE(JSON_EXTRACT(s.images, '$[0]')), '') AS image,
+            s.images                     AS images,
+            CAST(c.id AS CHAR)           AS categoryId,
+            c.name                       AS categoryName,
+            CAST(b.id AS CHAR)           AS brandId,
+            b.name                       AS brandName
+        FROM seckill_item i
+                 JOIN sku s ON s.id = i.id
+                 JOIN spu sp ON sp.id = s.spu_id
+                 JOIN brand b ON b.id = sp.brand_id
+                 JOIN category c ON c.id = sp.category_id
+    </select>
+
+    <select id="toSeckillGood" resultType="com.mall.api.search.model.SeckillGood">
+        SELECT
+            CAST(i.id AS CHAR)           AS id,
+            CAST(i.spu_id AS CHAR)       AS spuId,
+            CAST(i.activity_id AS CHAR)  AS activityId,
+            CAST(i.kill_price AS CHAR)   AS price,
+            CAST(s.attribute AS CHAR)    AS skuAttribute,
+            CAST(s.price AS CHAR)        AS oldPrice,
+            i.stock_count                AS num,
+            IFNULL(i.sale_num, 0)        AS saleNum,
+            IF((i.stock_count + IFNULL(i.sale_num, 0)) = 0,
+               0,
+               ROUND(IFNULL(i.sale_num, 0) * 100 / (i.stock_count + IFNULL(i.sale_num, 0)))) AS percent,
+            s.title                      AS name,
+            IFNULL(JSON_UNQUOTE(JSON_EXTRACT(s.images, '$[0]')), '') AS image,
+            s.images                     AS images,
+            CAST(c.id AS CHAR)           AS categoryId,
+            c.name                       AS categoryName,
+            CAST(b.id AS CHAR)           AS brandId,
+            b.name                       AS brandName
+        FROM (
+                 SELECT *
+                 FROM seckill_item
+                 WHERE sku_id = #{skuId}
+             ) i
+                 JOIN sku s ON s.id = i.id
+                 JOIN spu sp ON sp.id = s.spu_id
+                 JOIN brand b ON b.id = sp.brand_id
+                 JOIN category c ON c.id = sp.category_id
+    </select>
+</mapper>

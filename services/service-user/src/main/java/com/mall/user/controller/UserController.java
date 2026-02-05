@@ -2,18 +2,20 @@ package com.mall.user.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
+import com.mall.annotation.LogCollect;
+import com.mall.api.user.dto.UserAddressDto;
 import com.mall.common.PageParams;
 import com.mall.common.Result;
 import com.mall.common.ResultCode;
-import com.mall.dto.UserAddressDto;
 import com.mall.user.entity.User;
-import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import com.mall.user.service.IUserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.enums.ParameterIn;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -23,9 +25,10 @@ import java.util.List;
 * @author : amd
 * @date : 2025-10-23
 */
+@Slf4j
 @Tag(name = "UserController")
 @RestController
-@RequestMapping("/user")
+@RequestMapping("user")
 public class UserController {
 
     @Resource
@@ -55,6 +58,7 @@ public class UserController {
     @PostMapping("page")
     @Operation(summary = "分页查询")
     @ApiOperationSupport(order = 2)
+    @LogCollect("分页查询")
     public Result<Page<User>> pageQuery(@RequestBody PageParams<User> pageParams) {
         User params = pageParams.getParams();
         LambdaQueryWrapper<User> lqw = new LambdaQueryWrapper<>();
@@ -119,17 +123,16 @@ public class UserController {
     /**
      * 通过ID查询单条数据
      *
-     * @param id 主键
      * @return 实例对象
      */
-    @GetMapping("address/{id}")
-    @Operation(summary = "通过ID查询单条数据", parameters = {
+    @GetMapping("address")
+    @Operation(summary = "通过用户ID查询该用户收货物地址", parameters = {
             @Parameter(name = "id", description = "主键", required = true, in = ParameterIn.PATH)
     })
     @ApiOperationSupport(order = 1)
-    public Result<List<UserAddressDto>> getUserAddress(@PathVariable String id) {
-        return Result.success(userService.getUserAddress(id));
+    public Result<List<UserAddressDto>> getUserAddress() {
+        log.warn("getUserAddress start");
+        return Result.success(userService.getUserAddress());
     }
-
 
 }

@@ -3,10 +3,14 @@ server:
 
 spring:
   application:
-    name: search
+    name: service-search
   cloud:
+    inetutils:
+      preferred-networks: 192.168.137
     nacos:
       server-addr: ubuntu3:8848
+      discovery:
+        ip-type: IPv4
       config:
         import-check:
           enabled: false

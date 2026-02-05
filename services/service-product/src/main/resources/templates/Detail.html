@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商品详情</title>
+    <!-- 引入公共样式 -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- 引入图标字体 -->
+    <link rel="stylesheet" href="css/__at.alicdn.com_t_font_2143783_iq6z4ey5vu.css">
+    <link rel="stylesheet" href="css/xtx-message.8a45841d.css">
+</head>
+<body>
+<!-- 引用顶部导航栏模板 -->
+<div th:replace="TopNav :: topnav"></div>
+
+<!-- 引入网站头部 -->
+<div th:replace="app-header :: header"></div>
+
+<div class="xtx-goods-page">
+    <div class="container">
+        <!-- 面包屑 -->
+        <div class="xtx-bread">
+            <div class="xtx-bread-item">
+                <a href="/">首页</a>
+            </div>
+            <div class="xtx-bread-item" th:if="${goods.category}">
+                <a th:id="'parent-category-link'"
+                   th:text="${goods.category.parentName}">食品</a>
+            </div>
+            <div class="xtx-bread-item" th:if="${goods.category}">
+                <a th:id="'sub-category-link'"
+                   th:text="${goods.category.name}">纯牛奶</a>
+            </div>
+            <div class="xtx-bread-item" th:if="${goods}">
+                <span th:text="${goods.name}">伊利 纯牛奶</span>
+            </div>
+        </div>
+
+        <!-- 商品信息 -->
+        <div class="goods-info" th:if="${goods}">
+            <div class="media">
+                <!-- 商品图片组件 -->
+                <div class="goods-image">
+                    <!-- 大图 -->
+                    <div class="large" id="largeImage"></div>
+                    <!-- 中图 -->
+                    <div class="middle" id="middleImage">
+                        <img th:src="${goods.data[0].images[0]}" alt="" id="mainImage" />
+                        <!-- 遮罩层 -->
+                        <div class="layer" id="imageLayer"></div>
+                    </div>
+                    <!-- 小图 -->
+                    <ul class="small" id="smallImages">
+                        <li th:each="img,iter : ${goods.data[0].images}"
+                            th:classappend="${iter.index == 0} ? 'active' : ''">
+                            <img th:src="${img}"
+                                 th:attr="data-index=${iter.index}"
+                                 th:alt="${goods.name}" />
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 销售信息 -->
+                <ul class="goods-sales">
+                    <li>
+                        <p>销量人气</p>
+                        <p>200+</p>
+                        <p><i class="iconfont icon-task-filling"></i>销量人气</p>
+                    </li>
+                    <li>
+                        <p>商品评价</p>
+                        <p>400+</p>
+                        <p><i class="iconfont icon-comment-filling"></i>查看评价</p>
+                    </li>
+                    <li>
+                        <p>收藏人气</p>
+                        <p>600+</p>
+                        <p><i class="iconfont icon-favorite-filling"></i>收藏商品</p>
+                    </li>
+                    <li>
+                        <p>品牌信息</p>
+                        <p th:text="${goods.brand.name}">苏宁电器</p>
+                        <p><i class="iconfont icon-dynamic-filling"></i>品牌主页</p>
+                    </li>
+                </ul>
+            </div>
+            <div class="spec">
+                <!-- 商品名称和价格 -->
+                <p class="g-name" th:text="${goods.name}">伊利 纯牛奶</p>
+                <p class="g-desc" th:text="${goods.subTitle}">伊利纯牛奶，官方正品，全国联保，顺丰包邮</p>
+                <div class="g-price">
+                    <span th:text="${goods.data[0].price}">71.99</span>
+                    <span th:if="${goods.data[0].oldPrice}" th:text="${goods.data[0].oldPrice}">79.99</span>
+                </div>
+                <div class="g-service">
+                    <dl>
+                        <dt>促销</dt>
+                        <dd>12月好物放送，App领券购买直降120元</dd>
+                    </dl>
+                    <dl>
+                        <dt>配送</dt>
+                        <dd>至 北京市 市辖区 东城区</dd>
+                    </dl>
+                    <dl>
+                        <dt>服务</dt>
+                        <dd>
+                            <span>无忧退货</span>
+                            <span>快速退款</span>
+                            <span>免费包邮</span>
+                            <a href="javascript:;">了解详情</a>
+                        </dd>
+                    </dl>
+                </div>
+
+                <!-- SKU选择器 -->
+                <div class="goods-sku">
+                    <dl th:each="item : ${goods.saleProperties}">
+                        <dt th:text="${item.name}">规格</dt>
+                        <dd>
+                            <th:block th:each="val : ${item.properties}">
+                                <img th:if="${val.picture}"
+                                     th:src="${val.picture}"
+                                     th:alt="${val.name}"
+                                     th:title="${val.name}"
+                                     th:attr="data-id=${val.id}, data-name=${val.name}, data-item-id=${item.id}"
+                                     class="sku-property" />
+                                <span th:unless="${val.picture}"
+                                      th:text="${val.name}"
+                                      th:attr="data-id=${val.id}, data-name=${val.name}, data-item-id=${item.id}"
+                                      class="sku-property"></span>
+                            </th:block>
+                        </dd>
+                    </dl>
+                </div>
+
+                <!-- 数量选择组件 -->
+                <div class="xtx-numbox">
+                    <button id="decreaseBtn">-</button>
+                    <input type="number" value="1" min="1" th:attr="max=${goods.data[0].num}" id="quantityInput" />
+                    <button id="increaseBtn">+</button>
+                </div>
+
+                <button id="seckillBtn" class="xtx-button seckill" style="margin-top:20px;display:none;">
+                    立即抢购
+                </button>
+
+                <script>
+                    /* 如果 URL 里带了 ?isSeckill=true 就显示按钮 */
+                    if (new URLSearchParams(location.search).get('isSeckill') === 'true') {
+                        document.getElementById('seckillBtn').style.display = 'inline-block'; /* 或 block */
+                    }
+                </script>
+
+                <!-- 按钮组件 -->
+                <button th:if="${goods.data[0].num > 0}"
+                        class="xtx-button primary"
+                        style="margin-top:20px;"
+                        id="addToCartBtn">加入购物车</button>
+                <button th:unless="${goods.data[0].num > 0}"
+                        class="xtx-button gray"
+                        style="margin-top:20px;"
+                        disabled>库存不足</button>
+            </div>
+        </div>
+
+        <!-- 商品推荐 -->
+        <div class="goods-relevant">
+            <div class="header">
+                <i class="icon"></i>
+                <span class="title">同类商品推荐</span>
+            </div>
+            <!-- 此处省略轮播图实现 -->
+        </div>
+
+        <!-- 商品详情 -->
+        <div class="goods-footer">
+            <div class="goods-article">
+                <!-- 商品+评价 -->
+                <div class="goods-tabs">
+                    <nav>
+                        <a href="javascript:;" class="active" data-tab="detail">商品详情</a>
+                        <a href="javascript:;" data-tab="comment">商品评价<span th:text="'400' + '+'">100+</span></a>
+                    </nav>
+
+                    <!-- 商品详情内容 -->
+                    <div class="goods-detail" id="detailTab">
+                        <ul class="attrs">
+                            <li th:each="item : ${goods.saleProperties}">
+                                <span class="dt" th:text="${item.name}">品牌</span>
+                            </li>
+                        </ul>
+                        <!-- 商品详情图片 -->
+                        <div th:utext="${goods.detailHtml}">
+                            <p>伊利纯牛奶，官方正品，全国联保，顺丰包邮。</p>
+                            <p>官方正品，全国联保，顺丰包邮。</p>
+                        </div>
+                    </div>
+
+                    <!-- 商品评价内容 -->
+                    <div class="goods-comment" id="commentTab" style="display:none;">
+                        <div class="head">
+                            <div class="data">
+                                <p>
+                                    <span>200</span><span>人购买</span>
+                                </p>
+                                <p>
+                                    <span>95%</span><span>好评率</span>
+                                </p>
+                            </div>
+                            <div class="tags">
+                                <div class="dt">大家都在说：</div>
+                                <div class="dd">
+                                    <a href="javascript:;" class="active">全部评价（100）</a>
+                                    <a href="javascript:;">有图（20）</a>
+                                    <a href="javascript:;">味道好（50）</a>
+                                    <a href="javascript:;">物流快（30）</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sort">
+                            <span>排序：</span>
+                            <a href="javascript:;" class="active">默认</a>
+                            <a href="javascript:;">最新</a>
+                            <a href="javascript:;">最热</a>
+                        </div>
+
+                        <!-- 评价列表 -->
+                        <div class="list">
+                            <div class="item">
+                                <div class="user">
+                                    <img src="https://randomuser.me/api/portraits/men/1.jpg" alt="" />
+                                    <span>张**明</span>
+                                </div>
+                                <div class="body">
+                                    <div class="score">
+                                        <i class="iconfont icon-wjx01"></i>
+                                        <i class="iconfont icon-wjx01"></i>
+                                        <i class="iconfont icon-wjx01"></i>
+                                        <i class="iconfont icon-wjx01"></i>
+                                        <i class="iconfont icon-wjx01"></i>
+                                        <span class="attr">规格：250ml*12</span>
+                                    </div>
+                                    <div class="text">
+                                        味道很好，家人都喜欢喝，下次还会再买。
+                                    </div>
+                                    <div class="time">
+                                        <span>2023-10-15</span>
+                                        <span class="zan"><i class="iconfont icon-dianzan"></i>15</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 注意事项 -->
+                <div class="goods-warn">
+                    <h3>注意事项</h3>
+                    <p class="tit">• 购买运费如何收取？</p>
+                    <p>
+                        单笔订单金额(不含运费)满88元免邮费；不满88元，每单收取10元运费。（港澳台地区需满500元免邮费；不满500元，每单收取30元运费)
+                    </p>
+                    <br />
+                    <p class="tit">• 使用什么快递发货?</p>
+                    <p>默认使用顺丰快递发货(个别商品使用其他快递）</p>
+                    <p>配送范围覆盖全国大部分地区(港澳台地区除外）</p>
+                    <br />
+                    <p class="tit">• 如何申请退货?</p>
+                    <p>
+                        1.自收到商品之日起30日内，顾客可申请无忧退货，退款将原路返还，不同的银行处理时间不同，预计1-5个工作日到账；
+                    </p>
+                    <p>2.内裤和食品等特殊商品无质量问题不支持退货；</p>
+                    <p>
+                        3.退货流程：
+                        确认收货-申请退货-客服审核通过-用户寄回商品-仓库签收验货-退款审核-退款完成；
+                    </p>
+                    <p>
+                        4.因小兔鲜儿产生的退货，如质量问题，退货邮费由小兔鲜儿承担，退款完成后会以现金券的形式报销。因客户个人原因产生的退货，购买和寄回运费由客户个人承担。
+                    </p>
+                </div>
+            </div>
+
+            <!-- 24热榜+专题推荐 -->
+            <div class="goods-aside">
+                <div class="goods-hot">
+                    <h3>24H热销榜</h3>
+                    <!-- 热销商品列表 -->
+                </div>
+                <div class="goods-hot">
+                    <h3>总热销榜</h3>
+                    <!-- 热销商品列表 -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="js/vue.global.prod.js"></script>
+<script src="js/main.js"></script>
+<script src="js/xtx-message.js"></script>
+<script type="module" th:inline="javascript">
+    import { insertCartApi } from './api/cart-api.js';
+    // import { buyNowApi } from './api/seckill-api.js';
+    // 从Thymeleaf获取商品数据
+    const goodsData = /*[[${goods}]]*/ {};
+
+    // 当前选中的SKU
+    let currentSku = goodsData.data[0];
+
+    // 初始化页面
+    document.addEventListener('DOMContentLoaded', function() {
+        // 初始化图片切换功能
+        initImageGallery();
+
+        // 初始化SKU选择功能
+        initSkuSelection();
+
+        // 初始化数量选择功能
+        initQuantitySelector();
+
+        // 初始化选项卡切换
+        initTabSwitch();
+
+        // 初始化加入购物车功能
+        initAddToCart();
+    });
+
+    // 图片切换功能
+    function initImageGallery() {
+        const smallImages = document.querySelectorAll('#smallImages img');
+        const mainImage = document.getElementById('mainImage');
+        const largeImage = document.getElementById('largeImage');
+        const imageLayer = document.getElementById('imageLayer');
+        const middleImage = document.getElementById('middleImage');
+
+        // 确保大图背景正确初始化
+        if (currentSku && currentSku.images && currentSku.images[0]) {
+            largeImage.style.backgroundImage = `url(${currentSku.images[0]})`;
+        }
+
+        // 小图点击切换
+        smallImages.forEach(img => {
+            img.addEventListener('click', function() {
+                const index = this.getAttribute('data-index');
+                const newSrc = currentSku.images[index];
+
+                // 更新主图
+                mainImage.src = newSrc;
+
+                // 更新大图背景
+                largeImage.style.backgroundImage = `url(${newSrc})`;
+
+                // 更新激活状态
+                smallImages.forEach(i => i.parentElement.classList.remove('active'));
+                this.parentElement.classList.add('active');
+            });
+        });
+
+        // 鼠标移入中图显示放大镜
+        middleImage.addEventListener('mouseenter', function() {
+            largeImage.style.display = 'block';
+            imageLayer.style.display = 'block';
+        });
+
+        // 鼠标移出中图隐藏放大镜
+        middleImage.addEventListener('mouseleave', function() {
+            largeImage.style.display = 'none';
+            imageLayer.style.display = 'none';
+        });
+
+        // 鼠标在中图上移动时更新放大镜位置
+        middleImage.addEventListener('mousemove', function(e) {
+            const rect = this.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            // 计算遮罩层位置（限制在middle范围内）
+            let layerX = x - 100; // 遮罩层宽度的一半
+            let layerY = y - 100; // 遮罩层高度的一半
+
+            // 限制遮罩层不超出中图边界
+            if (layerX < 0) layerX = 0;
+            if (layerY < 0) layerY = 0;
+            if (layerX > 200) layerX = 200; // 400(中图宽度) - 200(遮罩层宽度) = 200
+            if (layerY > 200) layerY = 200; // 400(中图高度) - 200(遮罩层高度) = 200
+
+            // 更新遮罩层位置
+            imageLayer.style.left = layerX + 'px';
+            imageLayer.style.top = layerY + 'px';
+
+            // 更新大图背景位置（反向移动2倍，因为大图是原图的2倍）
+            largeImage.style.backgroundPositionX = -2 * layerX + 'px';
+            largeImage.style.backgroundPositionY = -2 * layerY + 'px';
+        });
+    }
+
+    // SKU选择功能
+    function initSkuSelection() {
+        const skuProperties = document.querySelectorAll('.sku-property');
+
+        // 初始化默认选中状态
+        initDefaultSkuSelection();
+
+        // 初始化SKU禁用状态
+        initSkuDisabledState();
+
+        skuProperties.forEach(property => {
+            property.addEventListener('click', function() {
+                if (this.classList.contains('disabled')) return;
+
+                const itemId = this.getAttribute('data-item-id');
+
+                // 取消同一规格下其他选项的选中状态
+                const sameItemProperties = document.querySelectorAll(`[data-item-id="${itemId}"]`);
+                sameItemProperties.forEach(p => p.classList.remove('selected'));
+
+                // 选中当前选项
+                this.classList.add('selected');
+
+                // 根据选择的规格更新当前SKU
+                updateCurrentSku();
+
+                // 更新SKU禁用状态
+                updateSkuDisabledState();
+            });
+        });
+    }
+
+    // 初始化默认SKU选择
+    function initDefaultSkuSelection() {
+        // 默认选中第一个SKU对应的属性
+        if (goodsData.data && goodsData.data.length > 0) {
+            const defaultSku = goodsData.data[0];
+            const attrMap = defaultSku.attrMap;
+
+            // 遍历所有规格属性，设置默认选中
+            goodsData.saleProperties.forEach(spec => {
+                const propertyName = attrMap[spec.name];
+                if (propertyName) {
+                    const propertyElement = document.querySelector(`.sku-property[data-name="${propertyName}"][data-item-id="${spec.id}"]`);
+                    if (propertyElement) {
+                        propertyElement.classList.add('selected');
+                    }
+                }
+            });
+        }
+    }
+
+    // 初始化SKU禁用状态
+    function initSkuDisabledState() {
+        // 实现完整的SKU禁用状态计算逻辑
+        updateSkuDisabledState();
+    }
+
+    // 更新SKU禁用状态
+    function updateSkuDisabledState() {
+        // 获取当前选中的属性
+        const selectedProperties = getSelectedProperties();
+
+        // 遍历所有SKU属性，计算是否应该禁用
+        const skuProperties = document.querySelectorAll('.sku-property');
+
+        skuProperties.forEach(property => {
+            const itemId = property.getAttribute('data-item-id');
+            const propertyName = property.getAttribute('data-name');
+
+            // 如果这个属性已经被选中，不需要禁用
+            if (property.classList.contains('selected')) {
+                property.classList.remove('disabled');
+                return;
+            }
+
+            // 临时设置当前属性为选中状态，检查是否有匹配的SKU
+            const tempSelected = {...selectedProperties};
+            tempSelected[itemId] = propertyName;
+
+            // 检查是否有匹配的SKU
+            const hasMatchingSku = goodsData.data.some(sku => {
+                // 检查SKU是否匹配当前选择的属性组合
+                for (const spec of goodsData.saleProperties) {
+                    const selectedValue = tempSelected[spec.id];
+                    if (selectedValue && sku.attrMap[spec.name] !== selectedValue) {
+                        return false;
+                    }
+                }
+                return sku.num > 0; // 还需要有库存
+            });
+
+            // 如果没有匹配的SKU，则禁用该属性
+            if (!hasMatchingSku) {
+                property.classList.add('disabled');
+            } else {
+                property.classList.remove('disabled');
+            }
+        });
+    }
+
+    // 获取当前选中的属性
+    function getSelectedProperties() {
+        const selectedProperties = {};
+        document.querySelectorAll('.sku-property.selected').forEach(selected => {
+            const itemId = selected.getAttribute('data-item-id');
+            const propertyName = selected.getAttribute('data-name');
+            selectedProperties[itemId] = propertyName;
+        });
+        return selectedProperties;
+    }
+
+    // 根据选择的规格更新当前SKU
+    function updateCurrentSku() {
+        const selectedProperties = getSelectedProperties();
+
+        // 查找匹配的SKU
+        const matchedSku = goodsData.data.find(sku => {
+            // 检查SKU的attrMap是否与选中的属性完全匹配
+            for (const spec of goodsData.saleProperties) {
+                const selectedValue = selectedProperties[spec.id];
+                if (selectedValue && sku.attrMap[spec.name] !== selectedValue) {
+                    return false;
+                }
+            }
+            return true;
+        });
+
+        if (matchedSku) {
+            currentSku = matchedSku;
+            updateSkuDisplay();
+        }
+    }
+
+    // 更新SKU显示
+    function updateSkuDisplay() {
+        // 更新价格
+        const priceElement = document.querySelector('.g-price span:first-child');
+        const oldPriceElement = document.querySelector('.g-price span:last-child');
+
+        priceElement.textContent = currentSku.price;
+
+        if (currentSku.oldPrice) {
+            oldPriceElement.textContent = currentSku.oldPrice;
+            oldPriceElement.style.display = 'inline';
+        } else {
+            oldPriceElement.style.display = 'none';
+        }
+
+        // 更新图片
+        const mainImage = document.getElementById('mainImage');
+        const smallImages = document.querySelectorAll('#smallImages img');
+        const largeImage = document.getElementById('largeImage');
+
+        mainImage.src = currentSku.images[0];
+        largeImage.style.backgroundImage = `url(${currentSku.images[0]})`;
+
+        // 更新小图
+        smallImages.forEach((img, index) => {
+            if (currentSku.images[index]) {
+                img.src = currentSku.images[index];
+                img.parentElement.style.display = 'block';
+            } else {
+                img.parentElement.style.display = 'none';
+            }
+
+            img.parentElement.classList.toggle('active', index === 0);
+        });
+
+        // 更新库存状态
+        const addToCartBtn = document.getElementById('addToCartBtn');
+        const quantityInput = document.getElementById('quantityInput');
+
+        if (currentSku.num > 0) {
+            addToCartBtn.disabled = false;
+            addToCartBtn.classList.remove('gray');
+            addToCartBtn.classList.add('primary');
+            addToCartBtn.textContent = '加入购物车';
+
+            // 更新数量选择器的最大值
+            quantityInput.max = currentSku.num;
+            if (parseInt(quantityInput.value) > currentSku.num) {
+                quantityInput.value = currentSku.num;
+            }
+        } else {
+            addToCartBtn.disabled = true;
+            addToCartBtn.classList.remove('primary');
+            addToCartBtn.classList.add('gray');
+            addToCartBtn.textContent = '库存不足';
+
+            quantityInput.max = 0;
+            quantityInput.value = 0;
+        }
+    }
+
+    // 数量选择功能
+    function initQuantitySelector() {
+        const decreaseBtn = document.getElementById('decreaseBtn');
+        const increaseBtn = document.getElementById('increaseBtn');
+        const quantityInput = document.getElementById('quantityInput');
+
+        decreaseBtn.addEventListener('click', function() {
+            let value = parseInt(quantityInput.value);
+            if (value > 1) {
+                quantityInput.value = value - 1;
+            }
+        });
+
+        increaseBtn.addEventListener('click', function() {
+            let value = parseInt(quantityInput.value);
+            const max = parseInt(quantityInput.max);
+            if (value < max) {
+                quantityInput.value = value + 1;
+            }
+        });
+
+        quantityInput.addEventListener('change', function() {
+            let value = parseInt(this.value);
+            const max = parseInt(this.max);
+            const min = parseInt(this.min);
+
+            if (isNaN(value) || value < min) {
+                this.value = min;
+            } else if (value > max) {
+                this.value = max;
+            }
+        });
+    }
+
+    // 选项卡切换功能
+    function initTabSwitch() {
+        const tabLinks = document.querySelectorAll('.goods-tabs nav a');
+        const detailTab = document.getElementById('detailTab');
+        const commentTab = document.getElementById('commentTab');
+
+        tabLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                const tab = this.getAttribute('data-tab');
+
+                // 更新激活状态
+                tabLinks.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+
+                // 显示对应内容
+                if (tab === 'detail') {
+                    detailTab.style.display = 'block';
+                    commentTab.style.display = 'none';
+                } else if (tab === 'comment') {
+                    detailTab.style.display = 'none';
+                    commentTab.style.display = 'block';
+                }
+            });
+        });
+    }
+
+    // 加入购物车功能
+    function initAddToCart() {
+        const seckillBtn = document.getElementById('seckillBtn');
+        const addToCartBtn = document.getElementById('addToCartBtn');
+        addToCartBtn.addEventListener('click', function() {
+            const params = new URLSearchParams(location.search);
+            const isSeckill = params.get('isSeckill') === 'true'; // 布尔值
+            const quantity = parseInt(document.getElementById('quantityInput').value);
+
+            if (currentSku && currentSku.id) {
+                insertCartApi({
+                    skuId: currentSku.id,
+                    spuId: currentSku.spuId,
+                    stock: currentSku.num,
+                    data: goodsData.data,
+                    saleProperties: goodsData.saleProperties,
+                    count: quantity,
+                    selected: true,
+                    isEffective: true,
+                    isSeckill: isSeckill
+                }).then(() => {
+                    // 1. 累加数量
+                    addCartCount(quantity);
+
+                    XtxMessage({ type: 'success', text: '加入购物车成功！' });
+                });
+            } else {
+                XtxMessage({ type: 'error', text: '请选择商品规格！' });
+            }
+        });
+        seckillBtn.addEventListener('click', function() {
+            const num = parseInt(document.getElementById('quantityInput').value);
+            window.open(`/member/checkout?isSeckill=true&skuId=${currentSku.id}&num=${num}&spuId=${currentSku.spuId}`, '_blank');
+            // buyNowApi(currentSku.id, parseInt(document.getElementById('quantityInput').value), currentSku.spuId).then(() => {
+            //     XtxMessage({ type: 'success', text: '秒杀成功！' });
+            // });
+        });
+    }
+</script>
+</body>
+</html>

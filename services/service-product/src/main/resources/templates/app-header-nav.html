@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>主导航栏</title>
+</head>
+<body>
+<!-- 主导航栏片段 -->
+<nav class="app-header-nav" th:fragment="header-nav">
+    <li class="home"><a href="/">首页</a></li>
+
+    <!-- 使用 Thymeleaf 遍历分类数据 -->
+    <li th:each="category : ${categories}"
+        class="category-item"
+        onmouseenter="showCategoryLayer(this)"
+        onmouseleave="hideCategoryLayer(this)">
+        <a th:href="'/category/' + ${category.id}"
+           th:text="${category.name}"
+           onclick="hideOnClick(this)">分类</a>
+        <div class="layer" th:attr="data-category-id=${category.id}">
+            <ul>
+                <li th:each="subCategory : ${category.children}">
+                    <a th:href="'/category/sub/' + ${subCategory.id}"
+                       onclick="hideOnClick(this)">
+                        <img th:src="${subCategory.picture != null} ? ${subCategory.picture} : '/images/placeholder.png'"
+                             th:alt="${subCategory.name}" />
+                        <p th:text="${subCategory.name}">子分类</p>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </li>
+</nav>
+</body>
+</html>

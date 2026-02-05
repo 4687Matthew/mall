@@ -72,8 +72,8 @@ public class ${entity}Controller {
         if(${entity?lower_case}Service.save(${entity?lower_case})) {
             return Result.success(true);
         }
-            return Result.error(ResultCode.ERROR, "新增失败", false);
-        }
+        return Result.error(ResultCode.ERROR, "新增失败", false);
+    }
 
     /**
     * 更新数据
@@ -92,8 +92,8 @@ public class ${entity}Controller {
         if(${entity?lower_case}Service.updateById(${entity?lower_case})) {
             return Result.success(true);
         }
-            return Result.error(ResultCode.ERROR, "更新失败", false);
-        }
+        return Result.error(ResultCode.ERROR, "更新失败", false);
+    }
 
     /**
     * 通过主键删除数据

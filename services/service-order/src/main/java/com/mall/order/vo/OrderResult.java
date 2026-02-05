@@ -1,16 +1,18 @@
 package com.mall.order.vo;
 
-import com.mall.api.search.model.SkuEs;
-import com.mall.dto.UserAddressDto;
+import com.mall.api.cart.model.Sku;
+import com.mall.api.user.dto.UserAddressDto;
+import lombok.Builder;
 import lombok.Data;
 
 import java.util.List;
 
+@Builder
 @Data
 public class OrderResult {
 
-    private UserAddressDto userAddresses;
-    private List<SkuEs> goods;
+    private List<UserAddressDto> userAddresses;
+    private List<Sku> goods;
     private OrderSummary summary;
 
 }

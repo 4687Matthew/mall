@@ -2,7 +2,7 @@ version: '3.8'
 
 services:
   nacos:
-    image: nacos-registry.cn-hangzhou.cr.aliyuncs.com/nacos/nacos-server:v2.4.1 # 指定 2.x 版本
+    image: nacos-registry.cn-hangzhou.cr.aliyuncs.com/nacos/nacos-server:v2.5.0 # 指定 2.x 版本
     container_name: nacos
     hostname: nacos
     ports:
@@ -164,12 +164,130 @@ services:
     networks:
       - springcloud-network
 
+  rocketmq-namesrv:
+    image: apache/rocketmq:5.3.2
+    container_name: rocketmq-namesrv
+    hostname: rocketmq-namesrv
+    ports:
+      - "9876:9876"
+    command: sh mqnamesrv
+    networks:
+      - springcloud-network
+
+  rocketmq-broker:
+    build:
+      context: ./rocketmq/broker
+      dockerfile: Dockerfile
+    container_name: rocketmq-broker
+    hostname: rocketmq-broker
+    ports: [ "10911:10911","10909:10909" ]
+    environment:
+      NAMESRV_ADDR: "rocketmq-namesrv:9876"   # 仍通过环境变量指定
+    networks: [ springcloud-network ]
+
+  rocketmq-dashboard:
+    build:
+      context: ./rocketmq/dashboard
+      dockerfile: Dockerfile
+    container_name: rocketmq-dashboard
+    hostname: rocketmq-dashboard
+    extra_hosts:
+      - "ubuntu3:192.168.137.3"
+    ports: ["8081:8080"]
+    networks: [springcloud-network]
+
+  # ----------- ZooKeeper -----------
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.5.0
+    container_name: zookeeper
+    hostname: zookeeper
+    ports:
+      - "2181:2181"
+      - "8080:8080"
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    healthcheck:
+      test: ["CMD", "nc", "-z", "localhost", "2181"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - springcloud-network
+
+  # ----------- Kafka -----------
+  kafka:
+    image: confluentinc/cp-kafka:7.5.0
+    container_name: kafka
+    hostname: kafka
+    ports:
+      - "9092:9092"        # 宿主机可连
+      - "9101:9101"        # JMX 可选
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,PLAINTEXT_HOST://192.168.137.3:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_JMX_PORT: 9101
+      KAFKA_JMX_HOSTNAME: localhost
+    depends_on:
+      zookeeper:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "kafka-broker-api-versions", "--bootstrap-server", "localhost:9092"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - springcloud-network
+  # ----------- Kafka-UI (Kafbat) -----------
+  kafka-ui:
+    image: ghcr.io/kafbat/kafka-ui:latest
+    container_name: kafka-ui
+    hostname: kafka-ui
+    ports:
+      - "8084:8080"          # 宿主机 8082 → 容器 8080
+    environment:
+      KAFKA_CLUSTERS_0_NAME: local
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:29092   # 宿主机地址
+    depends_on:
+      kafka:
+        condition: service_healthy
+    networks:
+      - springcloud-network
+
+  # ===== Apache Druid =====
+  druid:
+    build:
+      context: ./druid
+      dockerfile: Dockerfile
+    container_name: druid
+    hostname: druid
+    ports:
+      - "8888:8888"    # Web UI
+      - "8081:8081"    # Coordinator
+      - "8082:8082"    # Broker
+      - "8083:8083"    # Historical
+      - "8090:8090"    # Overlord
+      - "8092:8091"    # MiddleManager
+    volumes:
+      - druid-data:/opt/druid/var
+    depends_on:
+      zookeeper:
+        condition: service_healthy
+    networks:
+      - springcloud-network
 
 volumes:
   mysql-data:
   redis-data:
   es-data:
   mongo-data:
+  druid-data:
 
 networks:
   springcloud-network:

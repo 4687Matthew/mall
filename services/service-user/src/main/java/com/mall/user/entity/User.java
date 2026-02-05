@@ -6,8 +6,6 @@ import com.baomidou.mybatisplus.annotation.TableName;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
-import lombok.Getter;
-import lombok.Setter;
 
 import java.io.Serializable;
 import java.time.LocalDate;
@@ -19,8 +17,6 @@ import java.time.LocalDateTime;
 * @author amd
 * @since 2025-10-23
 */
-@Getter
-@Setter
 @Data
 @EqualsAndHashCode(callSuper = false)
 @TableName("user")
@@ -30,13 +26,16 @@ public class User implements Serializable {
         /**  */
         @TableId(type = IdType.ASSIGN_ID)
         @Schema(title = "")
-        private Long id;
-        /** 用户名 */
-        @Schema(description = "用户名")
-        private String username;
+        private String id;
+        /** 账号 */
+        @Schema(description = "账号")
+        private String account;
         /** bcrypt 密文 */
         @Schema(description = "bcrypt 密文")
         private String password;
+        /** 掩码 */
+        @Schema(hidden = true)
+        private String slat ;
         /** 手机号 */
         @Schema(description = "手机号")
         private String mobile;

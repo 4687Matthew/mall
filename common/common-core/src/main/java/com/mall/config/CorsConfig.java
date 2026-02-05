@@ -2,14 +2,19 @@ package com.mall.config;
 
 //@Configuration
 //public class CorsConfig {
-//
 //    @Bean
 //    public CorsFilter corsFilter() {
 //        CorsConfiguration config = new CorsConfiguration();
-//        config.addAllowedOrigin("http://localhost:8080"); // 允许的前端地址
-//        config.addAllowedHeader("*");
+//        // 1. 去掉空格，精确匹配前端 origin
+//        config.addAllowedOrigin("http://zcafb568.natappfree.cc");
+//        // 2. 不要用 *，显式列出常用头
+//        config.addAllowedHeader("Content-Type");
+//        config.addAllowedHeader("Accept");
+//        config.addAllowedHeader("X-Requested-With");
+//        // 3. 允许的方法
 //        config.addAllowedMethod("*");
-//        config.setAllowCredentials(true); // 带 cookie 需要 true
+//        // 4. 关键：允许浏览器带 Cookie
+//        config.setAllowCredentials(true);
 //
 //        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
 //        source.registerCorsConfiguration("/**", config);

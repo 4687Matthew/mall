@@ -12,5 +12,6 @@ public interface SkuSearchService {
     //删除索引
     void del(String id);
 
-    ShopSearchVo search(Map<String, Object> searchMap);
+    ShopSearchVo<SkuEs> search(Map<String, Object> searchMap);
+
 }

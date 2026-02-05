@@ -1,9 +1,9 @@
 package com.mall.user.service.impl;
 
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.mall.user.entity.Address;
 import com.mall.user.mapper.AddressMapper;
 import com.mall.user.service.IAddressService;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;
 
 /**

@@ -2,11 +2,11 @@ package com.mall.order.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import com.mall.common.PageParams;
 import com.mall.common.Result;
 import com.mall.common.ResultCode;
 import com.mall.order.entity.OrderItem;
-import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import com.mall.order.service.IOrderItemService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -14,6 +14,8 @@ import io.swagger.v3.oas.annotations.enums.ParameterIn;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 /**
 * 订单项表
@@ -112,6 +114,22 @@ public class OrderItemController {
         }
         return Result.error(ResultCode.ERROR, "删除失败", false);
     }
+
+    /**
+     * 通过ID查询单条数据
+     *
+     * @param orderId 主键
+     * @return 实例对象
+     */
+    @GetMapping()
+    @Operation(summary = "通过orderId查询skuId", parameters = {
+            @Parameter(name = "orderId", description = "主键", required = true, in = ParameterIn.PATH)
+    })
+    @ApiOperationSupport(order = 1)
+    public Result<List<String>> getSkuIdByOrderId(@RequestParam("orderId") String orderId) {
+        return Result.success(orderitemService.getSkuIdByOrderId(orderId));
+    }
+
 
 
 

@@ -1,7 +1,7 @@
 package com.mall.user.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.mall.dto.UserAddressDto;
+import com.mall.api.user.dto.UserAddressDto;
 import com.mall.user.entity.User;
 
 import java.util.List;
@@ -16,5 +16,5 @@ import java.util.List;
  */
 public interface IUserService extends IService<User> {
 
-    List<UserAddressDto> getUserAddress(String id);
+    List<UserAddressDto> getUserAddress();
 }

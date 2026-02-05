@@ -1,9 +1,9 @@
 package com.mall.user.service.impl;
 
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.mall.user.entity.Region;
 import com.mall.user.mapper.RegionMapper;
 import com.mall.user.service.IRegionService;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;
 
 /**

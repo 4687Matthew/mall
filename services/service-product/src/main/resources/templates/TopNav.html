@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>顶部导航栏</title>
+    <!-- 引入图标字体 -->
+    <link rel="stylesheet" href="css/__at.alicdn.com_t_font_2143783_iq6z4ey5vu.css">
+</head>
+<body>
+<!-- 顶部导航栏片段 -->
+<nav class="app-topnav" th:fragment="topnav">
+    <div class="container">
+        <ul>
+            <!-- 已登录状态 -->
+            <template th:if="${profile != null and profile.token != null}">
+                <li>
+                    <a href="/member"><i class="iconfont icon-user"></i><span th:text="${profile.account}">用户名</span></a>
+                </li>
+                <li><a href="javascript:;" id="logoutBtn">退出登录</a></li>
+            </template>
+
+            <!-- 未登录状态 -->
+            <template th:unless="${profile != null and profile.token != null}">
+                <li><a href="/login">请先登录</a></li>
+                <li><a href="javascript:;">免费注册</a></li>
+            </template>
+
+            <li><a href="/member/order" target="_blank">我的订单</a></li>
+            <li><a href="javascript:;">会员中心</a></li>
+            <li><a href="javascript:;">帮助中心</a></li>
+            <li><a href="javascript:;">关于我们</a></li>
+            <li>
+                <a href="javascript:;"><i class="iconfont icon-phone"></i>手机版</a>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<script>
+    // 退出登录功能
+    document.addEventListener('DOMContentLoaded', function() {
+        const logoutBtn = document.getElementById('logoutBtn');
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', function() {
+                if (confirm('确定要退出登录吗？')) {
+                    // 这里可以添加退出登录的AJAX请求
+                    window.location.href = '/logout';
+                }
+            });
+        }
+    });
+</script>
+</body>
+</html>

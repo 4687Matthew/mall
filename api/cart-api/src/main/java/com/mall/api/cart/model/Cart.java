@@ -24,5 +24,6 @@ public class Cart {
     private Integer count;
     private Boolean isEffective;
     private Boolean selected;
+    private Boolean isSeckill;
 
 }

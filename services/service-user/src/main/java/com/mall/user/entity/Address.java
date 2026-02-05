@@ -6,8 +6,6 @@ import com.baomidou.mybatisplus.annotation.TableName;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
-import lombok.Getter;
-import lombok.Setter;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
@@ -18,8 +16,6 @@ import java.time.LocalDateTime;
 * @author amd
 * @since 2025-10-23
 */
-@Getter
-@Setter
 @Data
 @EqualsAndHashCode(callSuper = false)
 @TableName("address")
@@ -29,16 +25,23 @@ public class Address implements Serializable {
         /** 地址ID，主键自增 */
         @TableId(type = IdType.ASSIGN_ID)
         @Schema(title = "地址ID，主键自增")
-        private Long id;
+        private String id;
         /** 用户ID */
         @Schema(description = "用户ID")
-        private Long userId;
-        /**  */
-        @Schema(description = "")
+        private String userId;
         private String code;
+        /** 昵称 */
+        @Schema(description = "昵称")
+        private String nickname;
+        /** 手机号 */
+        @Schema(description = "手机号")
+        private String mobile;
         /** 详细地址 */
         @Schema(description = "详细地址")
         private String detail;
+        /** 地址标签 */
+        @Schema(description = "地址标签")
+        private String addressTags;
         /** 是否默认地址：1-是，0-否 */
         @Schema(description = "是否默认地址：1-是，0-否")
         private Boolean isDefault;
